@@ -8,6 +8,7 @@ import { AmountInput } from '../components/AmountInput';
 import { SwapButton } from '../components/SwapButton';
 import { ConversionResult } from '../components/ConversionResult';
 import { CurrencySelect } from '../components/CurrencySelect';
+import { LatestCurrenciesList } from '../components/LatestCurrenciesList';
 
 const CurrencyConverterScreen = () => {
   const {
@@ -23,6 +24,9 @@ const CurrencyConverterScreen = () => {
     setToCurrency,
     handleSwap,
   } = useCurrencyConverter();
+
+  console.log('amount:', amount, fromCurrency, toCurrency);
+  console.log(result);
 
   return (
     <View style={styles.container}>
@@ -52,6 +56,7 @@ const CurrencyConverterScreen = () => {
         {currenciesLoading && (
           <Text style={styles.loading}>Loading currencies...</Text>
         )}
+        <LatestCurrenciesList />
       </ScrollView>
     </View>
   );
